@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitVida - Rutinas de Entrenamiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint-green': '#34D399',
+                        'dark-green': '#065F46',
+                        'orange': '#F97316',
+                        'light-gray': '#F3F4F6',
+                        'charcoal': '#111827',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .text-gradient { background: linear-gradient(135deg, #34D399, #065F46); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-primary { background: linear-gradient(135deg, #34D399, #065F46); color: white; padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 600; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        .btn-secondary { background: #F97316; color: white; padding: 0.75rem 1.5rem; border-radius: 0.75rem; font-weight: 600; transition: all 0.3s ease; border: none; cursor: pointer; }
+        .btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.3); }
+        .card { background: white; border-radius: 1rem; box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07); transition: all 0.3s ease; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        .nav-link { padding: 0.5rem 1rem; border-radius: 0.75rem; font-weight: 500; transition: all 0.3s ease; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; }
+        .nav-link:hover { background-color: #F3F4F6; color: #065F46; }
+        .nav-link.active { background: linear-gradient(135deg, #34D399, #065F46); color: white; }
+        .section { display: none; padding: 2rem 0; min-height: calc(100vh - 140px); }
+        .section.active { display: block; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-white via-gray-50 to-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2 cursor-pointer">
+                    <div class="w-10 h-10 bg-gradient-to-r from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                        <i data-lucide="dumbbell" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gradient">FitVida</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <div class="nav-link active" data-section="home">
+                        <i data-lucide="home" class="w-5 h-5"></i>
+                        <span>Inicio</span>
+                    </div>
+                    <div class="nav-link" data-section="routines">
+                        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                        <span>Rutinas</span>
+                    </div>
+                    <div class="nav-link" data-section="exercises">
+                        <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                        <span>Ejercicios</span>
+                    </div>
+                    <div class="nav-link" data-section="nutrition">
+                        <i data-lucide="apple" class="w-5 h-5"></i>
+                        <span>Nutrición</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="text-center mb-16">
+                    <div class="inline-flex items-center space-x-2 bg-green-100 text-green-600 px-4 py-2 rounded-full text-sm font-medium mb-8">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <span>#1 App de Fitness en Español</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                        <span class="text-gradient">Transforma</span><br>
+                        <span class="text-gray-900">tu cuerpo</span><br>
+                        <span class="text-orange-500">y tu vida</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+                        Descubre rutinas de entrenamiento profesionales, ejercicios detallados, 
+                        información muscular y planes nutricionales personalizados.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                        <button class="btn-primary text-lg px-8 py-4" onclick="showSection('routines')">
+                            <i data-lucide="play" class="w-6 h-6"></i>
+                            <span>Empezar Entrenamiento</span>
+                        </button>
+                        <button class="btn-secondary text-lg px-8 py-4" onclick="showSection('nutrition')">
+                            <i data-lucide="apple" class="w-6 h-6"></i>
+                            <span>Ver Nutrición</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                    <div class="card p-8 text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="target" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Rutinas Personalizadas</h3>
+                        <p class="text-gray-600 leading-relaxed">Ejercicios diseñados según tus objetivos específicos</p>
+                    </div>
+                    <div class="card p-8 text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="users" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Comunidad Activa</h3>
+                        <p class="text-gray-600 leading-relaxed">Conecta con otros usuarios y comparte tu progreso</p>
+                    </div>
+                    <div class="card p-8 text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i data-lucide="clock" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-3">Seguimiento de Progreso</h3>
+                        <p class="text-gray-600 leading-relaxed">Monitorea tu evolución con métricas detalladas</p>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="bg-gradient-to-r from-green-50 to-orange-50 rounded-2xl p-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div>
+                            <div class="text-4xl md:text-5xl font-bold text-gradient mb-2">500+</div>
+                            <div class="text-gray-600 font-medium">Ejercicios</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-bold text-gradient mb-2">50+</div>
+                            <div class="text-gray-600 font-medium">Rutinas</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-bold text-gradient mb-2">10K+</div>
+                            <div class="text-gray-600 font-medium">Usuarios</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl md:text-5xl font-bold text-gradient mb-2">4.9★</div>
+                            <div class="text-gray-600 font-medium">Calificación</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Routines Section -->
+        <section id="routines" class="section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="text-gradient">Rutinas de</span><br>
+                        <span class="text-orange-500">Entrenamiento</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Descubre rutinas profesionales diseñadas por expertos para alcanzar tus objetivos específicos
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 cursor-pointer group">
+                        <div class="relative mb-6">
+                            <div class="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-16 h-16 text-white opacity-80"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-green-600">
+                                Intermedio
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-500 transition-colors duration-300">
+                                    Rutina de Fuerza
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Desarrolla fuerza máxima con ejercicios compuestos pesados
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="clock" class="w-4 h-4 text-green-400"></i>
+                                    <span>60-75 min</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="users" class="w-4 h-4 text-green-400"></i>
+                                    <span>3-4 días/semana</span>
+                                </div>
+                            </div>
+                            <button class="w-full btn-primary flex items-center justify-center space-x-2 mt-6">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Ver Rutina</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 cursor-pointer group">
+                        <div class="relative mb-6">
+                            <div class="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-16 h-16 text-white opacity-80"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-green-600">
+                                Intermedio
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-500 transition-colors duration-300">
+                                    Rutina de Hipertrofia
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Maximiza el crecimiento muscular con volumen moderado-alto
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="clock" class="w-4 h-4 text-green-400"></i>
+                                    <span>45-60 min</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="users" class="w-4 h-4 text-green-400"></i>
+                                    <span>4-5 días/semana</span>
+                                </div>
+                            </div>
+                            <button class="w-full btn-primary flex items-center justify-center space-x-2 mt-6">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Ver Rutina</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 cursor-pointer group">
+                        <div class="relative mb-6">
+                            <div class="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-16 h-16 text-white opacity-80"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-green-600">
+                                Principiante
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-500 transition-colors duration-300">
+                                    Rutina de Resistencia
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Mejora la capacidad cardiovascular y resistencia muscular
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="clock" class="w-4 h-4 text-green-400"></i>
+                                    <span>30-45 min</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="users" class="w-4 h-4 text-green-400"></i>
+                                    <span>5-6 días/semana</span>
+                                </div>
+                            </div>
+                            <button class="w-full btn-primary flex items-center justify-center space-x-2 mt-6">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Ver Rutina</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="exercises" class="section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="text-gradient">Ejercicios</span><br>
+                        <span class="text-orange-500">Detallados</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Explora nuestra biblioteca completa de ejercicios con instrucciones detalladas y consejos profesionales
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6 cursor-pointer group">
+                        <div class="relative mb-6">
+                            <div class="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-16 h-16 text-white opacity-80"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-green-600">
+                                Intermedio
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-orange-500/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-white">
+                                Pecho
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-500 transition-colors duration-300">
+                                    Press de Banca
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Ejercicio fundamental para desarrollar fuerza y masa muscular del pecho, hombros y tríceps.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="dumbbell" class="w-4 h-4 text-green-400"></i>
+                                    <span>Barra, banco</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="target" class="w-4 h-4 text-green-400"></i>
+                                    <span>Músculos: Pecho</span>
+                                </div>
+                            </div>
+                            <button class="w-full btn-primary flex items-center justify-center space-x-2 mt-6">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Ver Detalles</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 cursor-pointer group">
+                        <div class="relative mb-6">
+                            <div class="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-16 h-16 text-white opacity-80"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-green-600">
+                                Intermedio
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-orange-500/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-white">
+                                Piernas
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-500 transition-colors duration-300">
+                                    Sentadilla
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    El ejercicio más importante para desarrollar fuerza y masa muscular en las piernas.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="dumbbell" class="w-4 h-4 text-green-400"></i>
+                                    <span>Barra, rack</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="target" class="w-4 h-4 text-green-400"></i>
+                                    <span>Músculos: Piernas</span>
+                                </div>
+                            </div>
+                            <button class="w-full btn-primary flex items-center justify-center space-x-2 mt-6">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Ver Detalles</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 cursor-pointer group">
+                        <div class="relative mb-6">
+                            <div class="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center">
+                                <i data-lucide="dumbbell" class="w-16 h-16 text-white opacity-80"></i>
+                            </div>
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-green-600">
+                                Principiante
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-orange-500/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-white">
+                                Core
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-500 transition-colors duration-300">
+                                    Plancha
+                                </h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Ejercicio isométrico excelente para fortalecer el core completo.
+                                </p>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="dumbbell" class="w-4 h-4 text-green-400"></i>
+                                    <span>Peso corporal</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                                    <i data-lucide="target" class="w-4 h-4 text-green-400"></i>
+                                    <span>Músculos: Core</span>
+                                </div>
+                            </div>
+                            <button class="w-full btn-primary flex items-center justify-center space-x-2 mt-6">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                                <span>Ver Detalles</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrition Section -->
+        <section id="nutrition" class="section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                        <span class="text-gradient">Nutrición</span><br>
+                        <span class="text-orange-500">Inteligente</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                        Planes nutricionales diseñados por expertos para optimizar tus resultados según tu objetivo de entrenamiento
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card p-8">
+                        <div class="text-center mb-8">
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">Ganancia Muscular</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Plan nutricional diseñado para maximizar el crecimiento muscular y la recuperación.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="text-center p-6 bg-green-50 rounded-xl">
+                                <div class="w-16 h-16 bg-green-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="target" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Calorías</h4>
+                                <p class="text-green-500 font-semibold text-lg">3000-3500 kcal/día</p>
+                            </div>
+                            <div class="text-center p-6 bg-orange-50 rounded-xl">
+                                <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="apple" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Proteína</h4>
+                                <p class="text-orange-500 font-semibold text-lg">2.2g/kg peso</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-8">
+                        <div class="text-center mb-8">
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">Pérdida de Grasa</h3>
+                            <p class="text-gray-600 text-lg leading-relaxed">
+                                Plan nutricional diseñado para crear un déficit calórico sostenible y preservar masa muscular.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="text-center p-6 bg-green-50 rounded-xl">
+                                <div class="w-16 h-16 bg-green-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="target" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Calorías</h4>
+                                <p class="text-green-500 font-semibold text-lg">1800-2200 kcal/día</p>
+                            </div>
+                            <div class="text-center p-6 bg-orange-50 rounded-xl">
+                                <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i data-lucide="apple" class="w-8 h-8 text-white"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Proteína</h4>
+                                <p class="text-orange-500 font-semibold text-lg">1.8g/kg peso</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar iconos
+            lucide.createIcons();
+            
+            // Navegación
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    const section = this.dataset.section;
+                    showSection(section);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
